@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de DAX</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #0a0f1d, #1e2a47);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #222a3b;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      color: #00c6ff;
+    }
+    button {
+      background-color: #00c6ff;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #008fcc;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+    }
+    footer img {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    footer a {
+      color: #00c6ff;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Quiz de DAX</h1>
+    <p id="pergunta"></p>
+    <input type="text" id="resposta" placeholder="Digite sua resposta...">
+    <button id="enviar">Responder</button>
+    <p class="result" id="resultado"></p>
+    <p id="pontuacao"></p>
+  </div>
+
+  <footer>
+    © 2025 Quiz de DAX — Todos os direitos reservados.<br>
+    <a href="https://github.com/SantoGuxta" target="_blank">
+      <img src="github.png" alt="GitHub">SantoGuxta
+    </a>
+  </footer>
+
+  <script>
+    const perguntas = [
+      { pergunta: "Qual é a função DAX usada para somar todos os valores de uma coluna?", resposta: "SUM" },
+      { pergunta: "Qual função DAX calcula a média de uma coluna?", resposta: "AVERAGE" },
+      { pergunta: "Qual função DAX conta valores distintos?", resposta: "DISTINCTCOUNT" },
+      { pergunta: "Qual função modifica o contexto de filtro?", resposta: "CALCULATE" },
+      { pergunta: "Qual função retorna uma tabela filtrada?", resposta: "FILTER" },
+      { pergunta: "Qual função ignora filtros aplicados?", resposta: "ALL" },
+      { pergunta: "Qual função soma valores linha a linha com expressão?", resposta: "SUMX" },
+      { pergunta: "Qual função retorna valor de uma tabela relacionada?", resposta: "RELATED" },
+      { pergunta: "Qual função cria variáveis temporárias?", resposta: "VAR" },
+      { pergunta: "Qual função retorna valores únicos de uma coluna?", resposta: "VALUES" },
+      { pergunta: "Qual função cria uma tabela filtrada com condições?", resposta: "CALCULATETABLE" },
+      { pergunta: "Qual função retorna valor da linha anterior no contexto?", resposta: "EARLIER" }
+    ];
+
+    let indice = 0;
+    let acertos = 0;
+
+    const perguntaEl = document.getElementById("pergunta");
+    const respostaEl = document.getElementById("resposta");
+    const resultadoEl = document.getElementById("resultado");
+    const pontuacaoEl = document.getElementById("pontuacao");
+    const btn = document.getElementById("enviar");
+
+    function mostrarPergunta() {
+      if (indice < perguntas.length) {
+        perguntaEl.textContent = perguntas[indice].pergunta;
+        respostaEl.value = "";
+        resultadoEl.textContent = "";
+      } else {
+        perguntaEl.textContent = "🏁 Fim do Quiz!";
+        respostaEl.style.display = "none";
+        btn.style.display = "none";
+        pontuacaoEl.textContent = `Você acertou ${acertos} de ${perguntas.length} perguntas.`;
+      }
+    }
+
+    btn.addEventListener("click", () => {
+      const respostaUsuario = respostaEl.value.trim().toUpperCase();
+      if (respostaUsuario === perguntas[indice].resposta.toUpperCase()) {
+        resultadoEl.textContent = "✅ Correto!";
+        acertos++;
+      } else {
+        resultadoEl.textContent = `❌ Errado! A resposta certa é: ${perguntas[indice].resposta}`;
+      }
+      indice++;
+      setTimeout(mostrarPergunta, 1500);
+    });
+
+    mostrarPergunta();
+  </script>
+</body>
+</html>
